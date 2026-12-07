@@ -1,16 +1,16 @@
 cask "tendyron-token" do
-  version "0.5.5"
+  version "0.5.6"
 
   on_arm do
     on_tahoe :or_older do
-      sha256 "c50f2fbc8de7ba4f81ded333f804578ae26f9013373415b2f4390f2d76f3e809"
+      sha256 "c5642e02574c54fa2ed9cdf72c6807085ab74fb2406e75a130b481835dbc2253"
 
       url "https://github.com/jhzhang09/homebrew-tap/releases/download/tendyron-token-v#{version}/TendyronTokenMac-#{version}-macos11-universal.pkg"
 
       pkg "TendyronTokenMac-#{version}-macos11-universal.pkg"
     end
     on_golden_gate :or_newer do
-      sha256 "f72fe26763319448746da5f6d385c5fe00c6a060456b9c2cabfb661f126c0bab"
+      sha256 "746508a2149fd701242c2657e4fc384f124be5f9f632870c884a98524c83f638"
 
       url "https://github.com/jhzhang09/homebrew-tap/releases/download/tendyron-token-v#{version}/TendyronTokenMac-#{version}-macos27-arm64.pkg"
 
@@ -18,7 +18,7 @@ cask "tendyron-token" do
     end
   end
   on_intel do
-    sha256 "c50f2fbc8de7ba4f81ded333f804578ae26f9013373415b2f4390f2d76f3e809"
+    sha256 "c5642e02574c54fa2ed9cdf72c6807085ab74fb2406e75a130b481835dbc2253"
 
     url "https://github.com/jhzhang09/homebrew-tap/releases/download/tendyron-token-v#{version}/TendyronTokenMac-#{version}-macos11-universal.pkg"
 
