@@ -1,6 +1,6 @@
 cask "serval" do
-  version "0.8.0"
-  sha256 "7717c819ea1f039a3e7295fd276c119805b716fe542dfb2037e61c9f0d32c68b"
+  version "0.9.0"
+  sha256 "5193509d58f518b62994f51f1cac8953c2db156ef62894f066ec431b87961406"
 
   url "https://github.com/jhzhang09/serval/releases/download/v#{version}/serval-#{version}.dmg"
   name "Serval"
