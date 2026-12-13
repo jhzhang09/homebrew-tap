@@ -10,21 +10,21 @@ class GocompareCli < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/jhzhang09/gocompare/releases/download/v1.2.0/gocompare-cli_1.2.0_darwin_arm64.tar.gz"
-      sha256 "65bf24545abf7f7118a3134602ac0d0918067e3875fd8a6b2c4e1ac57f4aaf35"
+      url "https://github.com/jhzhang09/gocompare/releases/download/v1.3.0/gocompare-cli_1.3.0_darwin_arm64.tar.gz"
+      sha256 "7a88861c06718dac380324bea6157d31d8fa5a52b62f300e42266e554ee5ae0d"
     else
-      url "https://github.com/jhzhang09/gocompare/releases/download/v1.2.0/gocompare-cli_1.2.0_darwin_amd64.tar.gz"
-      sha256 "95adc6b6d3bd78ed6331b90c2cf15c67669195fb595c6373ca06329b340921cb"
+      url "https://github.com/jhzhang09/gocompare/releases/download/v1.3.0/gocompare-cli_1.3.0_darwin_amd64.tar.gz"
+      sha256 "0cbec347a1dee933ca5b4f81567916b20976f72fcc0939ab3fca146f5f46c03c"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/jhzhang09/gocompare/releases/download/v1.2.0/gocompare-cli_1.2.0_linux_arm64.tar.gz"
-      sha256 "352fa84e18c11f815878fa49747d3b0556b8a00ced2649c71845ff2f7f9b2aa2"
+      url "https://github.com/jhzhang09/gocompare/releases/download/v1.3.0/gocompare-cli_1.3.0_linux_arm64.tar.gz"
+      sha256 "236867126d65992b231a85323090e275c6694cc9045f637f4a8b8f5fc04af2ff"
     else
-      url "https://github.com/jhzhang09/gocompare/releases/download/v1.2.0/gocompare-cli_1.2.0_linux_amd64.tar.gz"
-      sha256 "0558d956ee53fb8e4d542cb0fe0cf06d79519ed001954f00ab9f024e0a937438"
+      url "https://github.com/jhzhang09/gocompare/releases/download/v1.3.0/gocompare-cli_1.3.0_linux_amd64.tar.gz"
+      sha256 "1d19ad53296430f599a4d65312139a63c00d0c867b1c1d0721fb34e836b9f32d"
     end
   end
 
