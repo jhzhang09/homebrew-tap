@@ -1,9 +1,9 @@
 cask "godwit" do
   arch arm: "arm64", intel: "amd64"
 
-  version "1.43.0-smime.1"
-  sha256 arm:   "03160cd3c33c398c4a8cb0c5b86bf35f607994dcd5143e7d86338513c6605fab",
-         intel: "867f74e9e25bd029635c362372369fa5e2373a53f54607c32110d9a09c492bef"
+  version "1.46.0-smime.1"
+  sha256 arm:   "594c484376d6260e9d01b9f919829306c2050d345f65634170b013b7112b6e4e",
+         intel: "397e16a0af821f30295e6acc0df12033650f6e1058ffb8868ebb3d020478a076"
 
   url "https://github.com/jhzhang09/godwit/releases/download/v#{version}/godwit-#{version}-#{arch}.dmg"
   name "Godwit"
