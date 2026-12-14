@@ -1,6 +1,6 @@
 cask "gocompare" do
-  version "1.3.1"
-  sha256 "cdf102510803721775a9fac46a135a9a054d4f410d50e63168cc9f82a26180e6"
+  version "1.3.2"
+  sha256 "7c153c9d42b571d1364172b2a3495ba45687613d6cc4990464199ab8c3b229a0"
 
   url "https://github.com/jhzhang09/gocompare/releases/download/v#{version}/gocompare-#{version}.dmg"
   name "GoCompare"
