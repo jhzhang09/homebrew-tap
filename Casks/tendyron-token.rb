@@ -1,16 +1,16 @@
 cask "tendyron-token" do
-  version "0.5.8"
+  version "0.5.9"
 
   on_arm do
     on_tahoe :or_older do
-      sha256 "c4b3e6c73c48568f34712bf36255d3463874cb512f4a02687e421bfc9474faa6"
+      sha256 "b9a5db5a63e2e331e7566a29179da9c252d0544e43d5238f407a0db806bccdbe"
 
       url "https://github.com/jhzhang09/homebrew-tap/releases/download/tendyron-token-v#{version}/TendyronTokenMac-#{version}-macos11-universal.pkg"
 
       pkg "TendyronTokenMac-#{version}-macos11-universal.pkg"
     end
     on_golden_gate :or_newer do
-      sha256 "814740b3cf2b5da592539aabf55fd496c2f31a83f9876fa1b79074ed9d1fe458"
+      sha256 "55561e7466d1d63b8958044ac9b6820aa3a47eacc67098eb9e224a2c763bc2df"
 
       url "https://github.com/jhzhang09/homebrew-tap/releases/download/tendyron-token-v#{version}/TendyronTokenMac-#{version}-macos27-arm64.pkg"
 
@@ -18,7 +18,7 @@ cask "tendyron-token" do
     end
   end
   on_intel do
-    sha256 "c4b3e6c73c48568f34712bf36255d3463874cb512f4a02687e421bfc9474faa6"
+    sha256 "b9a5db5a63e2e331e7566a29179da9c252d0544e43d5238f407a0db806bccdbe"
 
     url "https://github.com/jhzhang09/homebrew-tap/releases/download/tendyron-token-v#{version}/TendyronTokenMac-#{version}-macos11-universal.pkg"
 
@@ -41,11 +41,16 @@ cask "tendyron-token" do
     run "/usr/bin/xattr",
         args: ["-drs", "com.apple.quarantine", "/Applications/TendyronTokenHost.app"],
         sudo: true
+    run "/bin/zsh",
+        args: ["/Applications/TendyronTokenHost.app/Contents/Resources/report-signing-status.zsh"],
+        must_succeed: false,
+        print_stdout: true
   end
 
   # pkgutil 卸载会按安装记录一并移除宿主内的 OA 桥接、扩展目录和系统级 Chrome/Edge 注册文件。
   uninstall quit:    "com.tendyron.oakey.host",
-            pkgutil: "com.tendyron.oakey.installer"
+            pkgutil: "com.tendyron.oakey.installer",
+            delete:  "/Library/Application Support/Tendyron/resign-status"
 
   zap trash: [
     "~/Library/Logs/Tendyron/OABridge",
@@ -55,9 +60,8 @@ cask "tendyron-token" do
 
   caveats <<~EOS
     Safari 18.4+（系统内置扩展）：
-      若本机登录钥匙串中存在唯一的 Apple 签名证书，安装或 brew upgrade 时会自动原地重签（首次会弹出钥匙串授权框，点“始终允许”后即可无感复用；无证书则静默跳过，不影响 Chrome / Edge / Outlook）。
-      安装后打开「天地融 OA Key」的“总览”页点击“Safari 扩展”（或进入 Safari“设置 -> 扩展”），勾选“天地融 OA 登录助手”，并在访问 OA 时授予站点权限。
-      如未进行本机重签且未通过 Developer ID 公证，需先在 Safari“开发者”设置中开启“允许未签名的扩展”。
+      本次安装的签名结果已输出在上方安装日志中，也可打开「天地融 OA Key」的“总览”页查看当前签名状态与对应的启用指引。
+      启用入口：在“总览”页点击“Safari 扩展”（或进入 Safari“设置 -> 扩展”），勾选“天地融 OA 登录助手”，并在访问 OA 时授予站点权限。
     Chrome / Microsoft Edge OA 登录助手需要手动加载一次：
       打开「天地融 OA Key」的“总览”页，按提示在 chrome://extensions 或 edge://extensions 加载
       /Applications/TendyronTokenHost.app/Contents/Resources/OAChromeExtension
